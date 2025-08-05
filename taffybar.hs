@@ -19,34 +19,22 @@ import Logging (logToTmpFile)
 cpuCallback = do
   (_, systemLoad, totalLoad) <- cpuLoad
   return [totalLoad, systemLoad]
--- Let's start with a simple approach - just your original config but with position argument
-myBarConfig :: SimpleTaffyConfig
-myBarConfig =
+
+  -- netWidget <- networkMonitorNew defaultNetFormat (Just ["eth0"])
+  -- wttrWidget <- textWttrNew "http://wttr.in/London?format=3" 60
+
+      -- diskMonitor_1 = dioMonitorNew def 1.0 "sda"
+      -- diskMonitor_2 = dioMonitorNew def 1.0 "sdb"
+      -- netGraph = networkGraphNew defaultGraphConfig (Just ["wlp3s0"])
+      -- fullCfg = defaultNetworkGraphConfig { interfacesFilter = (== "wlp3s0") }
+      -- netGraph_2 = networkGraphNewWith fullCfg
+
+topBarWidgets =
   let cpuCfg =
         def
           { graphDataColors = [(0, 1, 0, 1), (1, 0, 1, 0.5)],
             graphLabel = Just "cpu"
           }
-      clock = textClockNewWith def
-      batteryWidget = batteryIconNew 
-      cpu = pollingGraphNew cpuCfg 0.5 cpuCallback
-      notifications = notifyAreaNew defaultNotificationConfig
-      los = layoutNew def
-      workspaces = workspacesNew def
-  in def
-      { startWidgets = [ los, workspaces ],
-        endWidgets =
-          [ clock
-          , notifications
-          , batteryWidget
-          , cpu
-          , sniTrayNew
-          ]
-      }
-
--- Define what widgets go on top bar
-topBarWidgets = 
-  let cpuCfg = def { graphDataColors = [(0, 1, 0, 1), (1, 0, 1, 0.5)], graphLabel = Just "cpu" }
       clock = textClockNewWith def
       batteryWidget = batteryIconNew 
       cpu = pollingGraphNew cpuCfg 0.5 cpuCallback
@@ -58,9 +46,11 @@ topBarWidgets =
 
 -- Define what widgets go on bottom bar
 bottomBarWidgets = 
-  let notifications = notifyAreaNew defaultNotificationConfig
+  let
+    notifications = notifyAreaNew defaultNotificationConfig
+    fsMonitorWidget = fsMonitorNew 10 [ "/", "/nix-config/", "/home", "/srv/real-home", "/srv/home"]
   in ( []  -- start widgets (empty for bottom bar)
-     , [notifications]  -- end widgets (just notifications)
+     , [notifications, fsMonitorWidget]  -- end widgets (just notifications)
      )
 
 main = do
