@@ -27,40 +27,11 @@ import System.Taffybar.Widget.WttrIn
 import MyTaffyBar.Mouse (mouseBatteryLevel)
 import System.Taffybar.Context (TaffyIO)
 
--- import MyTaffyBar.Top
+import MyTaffyBar.Top
 
 cpuCallback = do
   (_, systemLoad, totalLoad) <- cpuLoad
   return [totalLoad, systemLoad]
-
-topBarWidgets :: ([TaffyIO Widget], [TaffyIO Widget], [TaffyIO Widget])
-topBarWidgets =
-  let cpuCfg =
-        def
-          { graphDataColors = [(0, 1, 0, 1), (1, 0, 1, 0.5)],
-            graphLabel = Just "cpu"
-          }
-      clock = textClockNewWith def
-      batteryWidget = batteryIconNew
-      cpu = pollingGraphNew cpuCfg 0.5 cpuCallback
-      los = layoutNew def
-      diskMonitor_1 = dioMonitorNew def 1.0 "sda"
-      diskMonitor_2 = dioMonitorNew def 1.0 "sdb"
-      workspaces = workspacesNew def
-      netWidget = networkMonitorNew defaultNetFormat (Just ["wlp3s0"])
-      netGraph = networkGraphNew defaultGraphConfig (Just ["wlp3s0"])
-      -- fullCfg = defaultNetworkGraphConfig { interfacesFilter = (== "wlp3s0") }
-      -- netGraph_2 = networkGraphNewWith fullCfg
-      volumeWidget =
-        commandRunnerNew
-          2 -- Polling every 2 seconds
-          "pamixer" -- Command
-          ["--get-volume-human"] -- Arguments
-          "N/A" -- Fallback on error
-   in ( [los, workspaces], -- start widgets
-        [clock], -- center widgets
-        [batteryWidget, volumeWidget, diskMonitor_1, diskMonitor_2, netGraph, cpu, sniTrayNew] -- end widgets
-      )
 
 -- Define what widgets go on bottom bar
 bottomBarWidgets =

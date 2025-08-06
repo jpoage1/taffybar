@@ -61,37 +61,7 @@ topBarWidgets =
         [clock], -- center widgets
         [batteryWidget, volumeWidget, diskMonitor_1, diskMonitor_2, netGraph, cpu, sniTrayNew] -- end widgets
       )
-
--- Define what widgets go on bottom bar
-bottomBarWidgets =
-  let wttrWidget = textWttrNew "http://wttr.in/Panama_City_Florida?format=4" 60
-      notifications = notifyAreaNew defaultNotificationConfig
-      fsMonitorWidget =
-        fsMonitorNew
-          10
-          [ "/",
-            "/nix-config/",
-            "/home",
-            "/srv/real-home",
-            "/srv/home",
-            "/srv/projects",
-            "/srv/git"
-          ]
-   in ( [], -- start widgets
-        [wttrWidget], -- center widgets
-        [notifications, fsMonitorWidget] -- end widgets
-      )
-
-main = do
-  args <- getArgs
-  let (position, startWs, centerWs, endWs) = case args of
-        ["top"] -> let (s, c, e) = topBarWidgets in (Top, s, c, e)
-        ["bottom"] -> let (s, c, e) = bottomBarWidgets in (Bottom, s, c, e)
-        _ -> let (s, c, e) = topBarWidgets in (Top, s, c, e) -- default to top
-  logToTmpFile (show position) "Starting my-taffybar..."
-  let config = def {barPosition = position, startWidgets = startWs, centerWidgets = centerWs, endWidgets = endWs}
-  do 
-    startTaffybar $ toTaffybarConfig config
+      
 -- Polybar
 -- Top left: RAM XX% | SWAP XX% | CPU XX%
 -- Top right: systray | network device ip |KeyboardLayout | volume |  | time
