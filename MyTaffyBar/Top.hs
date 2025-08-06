@@ -15,7 +15,7 @@ import System.Taffybar.Widget.Generic.PollingGraph
 import System.Taffybar.Widget.Generic.PollingLabel
 import System.Taffybar.Widget.Layout
 import System.Taffybar.Widget.NetworkGraph
-import MyTaffyBar.Mouse (mouseBatteryLevel)
+-- import MyTaffyBar.Mouse (mouseBatteryLevel)
 import System.Taffybar.Context (TaffyIO)
 
 cpuCallback = do
