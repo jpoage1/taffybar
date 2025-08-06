@@ -12,7 +12,7 @@ executable my-taffybar
   other-modules:       MyTaffyBar.Logging
                      , MyTaffyBar.Mouse
                      , MyTaffyBar.Top
-                     -- , MyTaffyBar.Bottom
+                     , MyTaffyBar.Bottom
                      , MyTaffyBar.Main
   build-depends:       base
                      , time
