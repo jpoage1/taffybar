@@ -1,14 +1,14 @@
-module MyTaffyBar.Logging (logToTmpFile) where
+module MyTaffyBar.Logging (logToTmpFile, logBottomBar, logTopBar) where
 
 import Data.Time (defaultTimeLocale, formatTime, getCurrentTime, getZonedTime)
 import System.IO
 
-logToBottom :: String -> IO ()
-logToBottom msg = do
+logBottomBar :: String -> IO ()
+logBottomBar msg = do
   logToTmpFile "bottom" msg
 
-logToTop :: String -> IO ()
-logToTop msg = do
+logTopBar :: String -> IO ()
+logTopBar msg = do
   logToTmpFile "top" msg
 
 logToTmpFile :: String -> String -> IO ()

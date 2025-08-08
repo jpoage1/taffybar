@@ -13,18 +13,23 @@ bottomBarWidgets :: ([TaffyIO Widget], [TaffyIO Widget], [TaffyIO Widget])
 bottomBarWidgets =
   let wttrWidget = textWttrNew "http://wttr.in/Panama_City_Florida?format=4" 60
       notifications = notifyAreaNew defaultNotificationConfig
-      fsMonitorWidget =
+      fsMonitorWidgetLeft =
+        fsMonitorNew
+          10
+          [ "/home",
+            "/srv/real-home",
+            "/srv/home"
+          ]
+      fsMonitorWidgetRight =
         fsMonitorNew
           10
           [ "/",
             "/nix-config/",
-            "/home",
-            "/srv/real-home",
-            "/srv/home",
+            "/mnt/boot",
             "/srv/projects",
             "/srv/git"
           ]
-   in ( [], -- start widgets
+   in ( [fsMonitorWidgetLeft], -- start widgets
         [wttrWidget], -- center widgets
-        [notifications, fsMonitorWidget] -- end widgets
+        [notifications, fsMonitorWidgetRight] -- end widgets
       )

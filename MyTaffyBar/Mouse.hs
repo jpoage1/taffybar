@@ -5,6 +5,7 @@ import Data.List (isInfixOf, stripPrefix)
 import Data.Maybe (mapMaybe)
 import Data.Char (isSpace)
 import qualified Data.Text as T
+import Data.List (uncons)
 
 
 import GI.Gtk.Objects.Widget (Widget)
@@ -12,6 +13,7 @@ import System.Taffybar.Context (TaffyIO)
 import Data.Text (pack)
 import System.Taffybar.Widget.Generic.PollingLabel (pollingLabelNewWithTooltip)
 import Control.Monad.IO.Class (liftIO)
+import MyTaffyBar.Logging (logTopBar)
 
 trim :: String -> String
 trim = f . f
@@ -19,18 +21,36 @@ trim = f . f
 
 extractField :: String -> String -> Maybe String
 extractField key line =
-  case stripPrefix (key ++ ":") line of
-    Just rest -> Just (trim rest)
-    Nothing -> Nothing
+  case break (== ':') line of
+    (k, ':' : rest) | trim k == key -> Just $ trim $ takeWhile (/= '(') rest
+    _ -> Nothing
 
 formatBatteryInfo :: IO (T.Text, Maybe T.Text)
 formatBatteryInfo = do
   output <- readProcess "upower" ["-i", "/org/freedesktop/UPower/devices/battery_hidpp_battery_0"] ""
+  logTopBar "Read battery info using upower"
+  logTopBar output
+
   let ls = lines output
-      level = head $ mapMaybe (extractField "battery-level") ls
-      rawPct = head $ mapMaybe (extractField "percentage") ls
-      pct = takeWhile (/= ' ') rawPct
-  return $ (T.pack ("Mouse: " ++ level), Just (T.pack pct))
+      batteryLevels = mapMaybe (extractField "battery-level") ls
+      mbLevel = fmap fst $ uncons batteryLevels
+      percentages = mapMaybe (extractField "percentage") ls
+      mbRawPct = fmap fst $ uncons percentages
+      mbPct = fmap (takeWhile (/= ' ')) mbRawPct
+
+  logTopBar ("Parsed battery-levels: " ++ show batteryLevels)
+  logTopBar ("Parsed percentages: " ++ show percentages)
+
+  let levelText = case mbLevel of
+                    Just lvl -> T.pack ("Mouse: " ++ lvl)
+                    Nothing -> T.pack "Mouse: unavailable"
+      pctText = fmap T.pack mbPct
+
+  logTopBar ("Final levelText: " ++ T.unpack levelText)
+  logTopBar ("Final pctText: " ++ show pctText)
+
+  return (levelText, pctText)
+
 
 mouseBatteryLevel :: TaffyIO Widget
 mouseBatteryLevel = pollingLabelNewWithTooltip (60*10) formatBatteryInfo

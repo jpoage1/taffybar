@@ -4,7 +4,7 @@ module MyTaffyBar.Top where
 
 import Data.Default (def)
 import GI.Gtk.Objects.Widget (Widget)
-import MyTaffyBar.Logging (logToTmpFile)
+import MyTaffyBar.Logging (logTopBar)
 import System.Taffybar.Information.CPU
 import System.Taffybar.Widget
 import System.Taffybar.Widget.Battery
@@ -15,7 +15,7 @@ import System.Taffybar.Widget.Generic.PollingGraph
 import System.Taffybar.Widget.Generic.PollingLabel
 import System.Taffybar.Widget.Layout
 import System.Taffybar.Widget.NetworkGraph
--- import MyTaffyBar.Mouse (mouseBatteryLevel)
+import MyTaffyBar.Mouse (mouseBatteryLevel)
 import System.Taffybar.Context (TaffyIO)
 
 cpuCallback = do
@@ -48,7 +48,7 @@ topBarWidgets =
           "N/A" -- Fallback on error
    in ( [los, workspaces], -- start widgets
         [clock], -- center widgets
-        [batteryWidget, volumeWidget, diskMonitor_1, diskMonitor_2, netGraph, cpu, sniTrayNew] -- end widgets
+        [batteryWidget, mouseBatteryLevel, volumeWidget, diskMonitor_1, diskMonitor_2, netGraph, cpu, sniTrayNew] -- end widgets
       )
 
 -- Polybar
