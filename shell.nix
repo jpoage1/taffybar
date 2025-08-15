@@ -29,6 +29,8 @@ pkgs.haskellPackages.shellFor {
   shellHook = ''
     # export CC=${pkgs.gcc13}/bin/gcc
     # export CXX=${pkgs.gcc13}/bin/g++
+    export PATH=$PWD/dist-newstyle/build/x86_64-linux/ghc-*/my-taffybar-*/build/my-taffybar:$PATH
+    alias install-my-taffybar='nix-env -f ./taffybar.nix -i'
+    alias build='cabal build && nix-env -f ./taffybar.nix -i'
   '' + pkgs.haskellPackages.taffybar.env.shellHook;
-
 }
