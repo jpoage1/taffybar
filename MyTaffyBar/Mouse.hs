@@ -14,6 +14,8 @@ import Data.Text (pack)
 import System.Taffybar.Widget.Generic.PollingLabel (pollingLabelNewWithTooltip)
 import Control.Monad.IO.Class (liftIO)
 import MyTaffyBar.Logging (logTopBar)
+import qualified GI.Gtk as Gtk
+
 
 trim :: String -> String
 trim = f . f
@@ -42,8 +44,8 @@ formatBatteryInfo = do
   logTopBar ("Parsed percentages: " ++ show percentages)
 
   let levelText = case mbLevel of
-                    Just lvl -> T.pack ("Mouse: " ++ lvl)
-                    Nothing -> T.pack "Mouse: unavailable"
+                    Just lvl -> T.pack ("\xf8cc " ++ lvl)
+                    Nothing -> T.pack "\xf8cc unavailable"
       pctText = fmap T.pack mbPct
 
   logTopBar ("Final levelText: " ++ T.unpack levelText)
@@ -52,5 +54,11 @@ formatBatteryInfo = do
   return (levelText, pctText)
 
 
+-- mouseBatteryLevel :: TaffyIO Widget
+-- mouseBatteryLevel = pollingLabelNewWithTooltip (60*10) formatBatteryInfo
+
 mouseBatteryLevel :: TaffyIO Widget
-mouseBatteryLevel = pollingLabelNewWithTooltip (60*10) formatBatteryInfo
+mouseBatteryLevel = do
+  w <- pollingLabelNewWithTooltip (60*10) formatBatteryInfo
+  Gtk.widgetSetName w (T.pack "mouse-icon")
+  return w

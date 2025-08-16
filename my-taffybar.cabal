@@ -14,6 +14,7 @@ executable my-taffybar
                      , MyTaffyBar.Top
                      , MyTaffyBar.Bottom
                      , MyTaffyBar.Main
+                     --, MyTaffyBar.VolumeWidget
   build-depends:       base
                      , time
                      , data-default
@@ -27,4 +28,6 @@ executable my-taffybar
                      , dbus
                      , dbus-hslogger
                      , gtk-sni-tray
+                     --, gtk3
+                     , X11
   default-language:    Haskell2010

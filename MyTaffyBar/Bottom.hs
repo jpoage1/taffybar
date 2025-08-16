@@ -11,18 +11,18 @@ import System.Taffybar.Context (TaffyIO)
 
 bottomBarWidgets :: ([TaffyIO Widget], [TaffyIO Widget], [TaffyIO Widget])
 bottomBarWidgets =
-  let wttrWidget = textWttrNew "http://wttr.in/Panama_City_Florida?format=4" 60
-      notifications = notifyAreaNew defaultNotificationConfig
+  let wttrWidget = textWttrNew "http://wttr.in/Panama_City_Florida?format=4&u" 60
+    --   notifications = notifyAreaNew defaultNotificationConfig
       fsMonitorWidgetLeft =
         fsMonitorNew
-          10
+          10 -- refresh rate
           [ "/home",
             "/srv/real-home",
             "/srv/home"
           ]
       fsMonitorWidgetRight =
         fsMonitorNew
-          10
+          10 -- refresh rate
           [ "/",
             "/nix-config/",
             "/mnt/boot",
@@ -31,5 +31,7 @@ bottomBarWidgets =
           ]
    in ( [fsMonitorWidgetLeft], -- start widgets
         [wttrWidget], -- center widgets
-        [notifications, fsMonitorWidgetRight] -- end widgets
+        [
+         --notifications,
+         fsMonitorWidgetRight] -- end widgets
       )

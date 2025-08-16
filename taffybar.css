@@ -25,7 +25,7 @@
 
 .taffy-box {
     border-radius: 10px;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.7);
 }
 
 .inner-pad {
@@ -130,4 +130,9 @@ menuitem:hover {
 .taffy-window menuitem:hover>label,
 menuitem:hover>label {
     color: @white;
+}
+
+#mouse-icon {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
 }
